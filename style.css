@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: "Lilita One", sans-serif;
+}
+
+/* Main green dot */
+
+.green-dot {
+    position: fixed;
+    top: 2%;
+    right: 4%;
+
+    width: 11px;
+    height: 11px;
+
+    background: #20df77;
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px #20df77;
+}
+
+/* Main animation section */
+
+.scene {
+    position: absolute;
+
+    top: 36.5%;
+    left: 0;
+
+    width: 100%;
+    height: 25.5%;
+    min-height: 270px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #28000f 0%,
+            #190008 65%,
+            #100006 100%
+        );
+}
+
+/* Canvas */
+
+#heartCanvas {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+}
+
+/* Heading */
+
+h1 {
+    position: absolute;
+
+    top: 10%;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    color: #ffe1e9;
+
+    font-family: "Lilita One", sans-serif;
+    font-size: clamp(17px, 3vh, 23px);
+
+    font-weight: 400;
+
+    text-shadow: 0 0 12px #ff9ab8;
+
+    z-index: 2;
+}
+
+/* Pink diamond */
+
+.diamond {
+    position: absolute;
+
+    top: 51%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 32px;
+    height: 43px;
+
+    background: linear-gradient(
+        135deg,
+        #ffb6d9,
+        #e65a94,
+        #a82b67,
+        #ff9bc6
+    );
+
+    clip-path: polygon(
+        25% 0,
+        75% 0,
+        100% 35%,
+        50% 100%,
+        0 35%
+    );
+
+    filter: drop-shadow(0 0 12px #ff4d9b);
+
+    z-index: 3;
+
+    animation: diamondGlow 2s infinite alternate;
+}
+
+/* Diamond shine */
+
+.diamond-shine {
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255,255,255,0.7),
+        transparent 70%
+    );
+
+    animation: shine 2s infinite;
+}
+
+@keyframes diamondGlow {
+    from {
+        filter: drop-shadow(0 0 4px #ff4d9b);
+    }
+
+    to {
+        filter: drop-shadow(0 0 16px #ff4d9b);
+    }
+}
+
+@keyframes shine {
+    from {
+        transform: translateX(-15px);
+    }
+
+    to {
+        transform: translateX(15px);
+    }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+
+    .scene {
+        min-height: 260px;
+    }
+
+    h1 {
+        font-size: 19px;
+    }
+
+    .diamond {
+        width: 29px;
+        height: 40px;
+    }
+}
